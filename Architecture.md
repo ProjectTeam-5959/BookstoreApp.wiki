@@ -1,4 +1,5 @@
-`src
+```
+src
 ├── main
 │   ├── java
 │   │   └── org
@@ -179,4 +180,5 @@
     │                   ├── AuthIntegrationTest.java
     │                   └── JwtUtilTest.java
     └── resources
-        └── application-test.yml`
+        └── application-test.yml
+```
