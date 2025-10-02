@@ -1567,7 +1567,7 @@ Content-Type: application/json;
 
 
 <details>
-<summary><code>PUT /api/v1/search/histories</code> - 내 검색 기록</summary>
+<summary><code>GET /api/v1/search/histories</code> - 내 검색 기록</summary>
 
 <br>
 ✅ 요청(Request)
