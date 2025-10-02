@@ -6,7 +6,7 @@
 <summary><code>POST api/auth/signup</code> - 회원가입</summary>
 
 
-### ✅ 요청(Request)
+#### ✅ 요청(Request)
 
 | 필드 | 타입 | 설명 |
 |------|------|------|
