@@ -570,9 +570,560 @@ Content-Type: application/json;
 
 ## 📚 Book API
 <details>
-<summary><code>POST /api/admin/books </code> - 책 등록 </summary>
+<summary><code>GET /api/admin/books/{bookId} </code> - 단건 도서 조회 </summary>
+<br>
+✅ 요청(Request)
+
+```json
+GET /api/admin/books/{bookId}
+Authorization: Bearer jwt_token_string
+Content-Type: application/json
+```
+
+✅ 성공 응답 (200 OK)
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "해당 도서를 조회했습니다.",
+  "data": {
+    "id": 20,
+    "publisher": "교보1d",
+    "isbn": "1112223d12111",
+    "category": "NOVEL",
+    "title": "test11",
+    "publicationDate": "2025-08-03",
+    "createdBy": 1,
+    "createdAt": "2025-10-01T17:16:39.175647",
+    "modifiedAt": "2025-10-01T17:18:23.619735",
+    "reviews": {
+      "content": [],
+      "pageable": {
+        "pageNumber": 0,
+        "pageSize": 10,
+        "sort": {
+          "empty": true,
+          "unsorted": true,
+          "sorted": false
+        },
+        "offset": 0,
+        "unpaged": false,
+        "paged": true
+      },
+      "size": 10,
+      "number": 0,
+      "sort": {
+        "empty": true,
+        "unsorted": true,
+        "sorted": false
+      },
+      "first": true,
+      "last": true,
+      "numberOfElements": 0,
+      "empty": true
+    }
+  },
+  "timestamp": "2025-10-01T08:25:30.998738200Z"
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED )
+
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+
+```
+
+❌ 오류 응답 (403 FORBBIDEN)
+
+```json
+HTTP/1.1 400
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "접근 권한이 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T07:44:14.216012Z"
+}
+```
+
+❌ 오류 응답 (404 NOT FOUND)
+
+```json
+HTTP/1.1 404
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "도서를 찾을 수 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T08:14:05.960526Z"
+}
+```
 </details>
 
+<details>
+<summary><code>GET /api/admin/books?title=String&isbn=String&category=String&publisher=String&page=0&size=0&sort=created_at,desc </code> - 도서 목록 조회 </summary>
+<br>
+✅ 요청(Request)
+```json
+POST /api/admin/books?
+    title=test&
+    category=NOVEL
+Authorization: Bearer jwt_token_string
+```
+
+✅ 성공 응답 (200 OK)
+```json
+GET GET /api/admin/books?publisher=출판사
+   
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "도서를 조회했습니다.",
+  "data": {
+    "content": [
+      {
+        "id": 1,
+        "publisher": "출판사1",
+        "isbn": "43798960491220",
+        "category": "CHILDREN",
+        "title": "책1",
+        "publicationDate": "2025-08-23",
+        "createdBy": 1,
+        "createdAt": "2025-09-28T14:12:43",
+        "modifiedAt": "2025-10-01T16:56:21.111116"
+      },
+      {
+        "id": 2,
+        "publisher": "출판사2",
+        "isbn": "9788935600012",
+        "category": "NOVEL",
+        "title": "책2",
+        "publicationDate": "1995-05-05",
+        "createdBy": 1,
+        "createdAt": "2025-09-28T14:12:43",
+        "modifiedAt": "2025-09-28T14:12:43"
+      },
+    ],
+    "pageable": {
+      "pageNumber": 0,
+      "pageSize": 20,
+      "sort": {
+        "empty": false,
+        "unsorted": false,
+        "sorted": true
+      },
+      "offset": 0,
+      "unpaged": false,
+      "paged": true
+    },
+    "last": true,
+    "totalPages": 1,
+    "totalElements": 20,
+    "size": 20,
+    "number": 0,
+    "sort": {
+      "empty": false,
+      "unsorted": false,
+      "sorted": true
+    },
+    "first": true,
+    "numberOfElements": 20,
+    "empty": false
+  },
+  "timestamp": "2025-10-01T08:28:16.428805300Z"
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED)
+
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+```
+
+❌ 오류 응답 (403 FORBBIDEN)
+
+```json
+HTTP/1.1 403
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "접근 권한이 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T07:44:14.216012Z"
+}
+```
+
+❌ 오류 응답 (500 - 검색결과 없을 시)
+
+```json
+HTTP/1.1 500
+Content-Type: application/json;
+
+
+{
+  "success": false,
+  "message": "예상치 못한 서버 오류가 발생했습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T08:09:09.455612Z"
+}
+```
+</details>
+
+
+<details>
+<summary><code>POST /api/admin/books </code> - 도서 등록 </summary>
+<br>
+✅ 요청(Request)
+```json
+POST /api/admin/books
+Authorization: Bearer jwt_token_string
+Content-Type: application/json
+
+{
+  "publisher" : "민음사",
+  "isbn" : "1111f22221123d1211",
+  "category" : "NOVEL",
+  "title" : "test",
+  "publicationDate": "2025-09-01"
+}
+```
+
+✅ 성공 응답 (201 CREATED)
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "도서를 등록했습니다.",
+  "data": {
+    "id": 19,
+    "publisher": "교보1d",
+    "isbn": "1112223d1211",
+    "category": "NOVEL",
+    "title": "test11",
+    "publicationDate": "2025-09-01",
+    "createdBy": 1,
+    "createdAt": "2025-10-01T17:14:52.7207733",
+    "modifiedAt": "2025-10-01T17:14:52.7207733"
+  },
+  "timestamp": "2025-10-01T08:14:52.726290300Z"
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED)
+
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+```
+❌ 오류 응답 (403 FORBBIDEN)
+
+```json
+HTTP/1.1 403
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "접근 권한이 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:48:42.645139Z"
+}
+```
+❌ 오류 응답 (409 CONFLICT)
+
+```json
+HTTP/1.1 409
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "이미 존재하는 ISBN 입니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:51:55.483996Z"
+}
+```
+</details>
+
+
+
+<details>
+<summary><code>POST /api/admin/books/{bookId}/contributors/{contributorId} </code> - 기여자 연관관계 맺기 </summary>
+<br>
+✅ 요청(Request)
+```json
+POST /api/admin/books/{bookId}/contributors/{contributorId}
+Authorization: Bearer jwt_token_string
+Content-Type: application/json
+
+{
+  "role": "AUTHOR"
+}
+```
+
+✅ 성공 응답 (200 OK)
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "해당 도서에 기여자 등록을 했습니다.",
+  "data": {
+    "bookId": 2,
+    "contributorId": 1,
+    "role": "AUTHOR"
+  },
+  "timestamp": "2025-10-01T07:45:06.025693Z"
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED)
+
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+```
+❌ 오류 응답 (403 FORBBIDEN)
+
+```json
+HTTP/1.1 403
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "접근 권한이 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:48:42.645139Z"
+}
+```
+
+❌ 오류 응답 (404 NOT FOUND)
+
+```json
+HTTP/1.1 404
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "도서를 찾을 수 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T08:25:11.650822Z"
+}
+```
+</details>
+
+
+<details>
+<summary><code> PUT /api/admin/books/{bookId} </code> - 도서 정보 수정 </summary>
+<br>
+✅ 요청(Request)
+```json
+PATCH /api/admin/books/{bookId}
+Authorization: Bearer jwt_token_string
+Content-Type: application/json
+
+{
+  "isbn": "1112223d1211",
+  "category": "CHILDREN",
+  "publicationDate": "2025-08-23"
+}
+```
+
+✅ 성공 응답 (200 OK)
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "해당 도서의 정보를 수정했습니다.",
+  "data": {
+    "id": 1,
+    "publisher": "교보",
+    "isbn": "437989604911220",
+    "category": "CHILDREN",
+    "title": "test11",
+    "publicationDate": "2025-08-23",
+    "createdBy": 1,
+    "createdAt": "2025-10-01T15:51:34.879013",
+    "modifiedAt": "2025-10-01T15:51:34.879013"
+  },
+  "timestamp": "2025-10-01T07:24:25.728791Z"
+}
+```
+
+❌ 오류 응답 (400 BAD_REQUEST)
+
+```json
+HTTP/1.1 400
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "같은 값의 ISBN입니다. 새로운 ISBN을 입력해주세요.",
+  "data": null,
+  "timestamp": "2025-10-01T08:16:41.568002Z"
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED)
+
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+```
+❌ 오류 응답 (403 FORBBIDEN)
+
+```json
+HTTP/1.1 403
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "접근 권한이 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:48:42.645139Z"
+}
+```
+
+❌ 오류 응답 (404 NOTFOUND)
+
+```json
+HTTP/1.1 404
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "도서를 찾을 수 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T03:15:47.283844Z"
+}
+```
+❌ 오류 응답 (409 CONFLICT)
+
+```json
+HTTP/1.1 409
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "이미 존재하는 ISBN 입니다.",
+  "data": null,
+  "timestamp": "2025-10-01T08:17:50.683667Z"
+}
+```
+</details>
+
+
+<details>
+<summary><code> DELETE /api/admin/books/{bookId} </code> - 도서 정보 삭제 </summary>
+<br>
+✅ 요청(Request)
+```json
+DELETE /api/admin/books/{bookId}
+Authorization: Bearer jwt_token_string
+Content-Type: application/json
+```
+
+✅ 성공 응답 (200 OK)
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "해당 도서를 삭제했습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T08:30:47.799816600Z"
+}
+```
+❌ 오류 응답 (401 UNAUTHORIZED)
+
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+```
+❌ 오류 응답 (403 FORBBIDEN)
+
+```json
+HTTP/1.1 403
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "접근 권한이 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:48:42.645139Z"
+}
+```
+
+❌ 오류 응답 (404 NOTFOUND)
+
+```json
+HTTP/1.1 404
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "도서를 찾을 수 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T03:15:47.283844Z"
+}
+```
+</details>
 
 
 ## 📚 Review API
