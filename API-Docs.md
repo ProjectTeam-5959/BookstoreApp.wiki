@@ -111,7 +111,7 @@ Content-Type: application/json;
 }
 ```
 ❌ 오류 응답 (401 UNAUTHORIZED)
-```
+```json
 HTTP/1.1 403
 Content-Type: application/json;
 
@@ -171,8 +171,186 @@ Content-Type: application/json;
 
 ## 📚 User API
 <details>
-<summary><code>POST api/users/</code> - 회원가입</summary>
+<summary><code>PUT api/users/me </code> - 내 정보 수정</summary>
+<br>
+✅ 요청(Request)
+
+```json
+PUT /api/users/me
+Authorization: Bearer jwt_token_string
+Content-Type: application/json
+
+{
+  "nickname": "그냥",
+  "oldPassword" : "12345aA!"
+  "newPassword": "111aaa!"
+}
+```
+
+✅ 성공 응답 (200 OK)
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+{
+  "success": true,
+  "message": "내 정보를 수정했습니다.",
+  "data": {
+    "name": "짱구2",
+    "nickname": "새별",
+    "userRole": "ROLE_USER",
+    "email": "test4@email.com"
+  },
+  "timestamp": "2025-10-01T02:43:40.691561Z"
+}
+```
+
+❌ 오류 응답 (400 BAD_REQUEST)
+```json
+HTTP/1.1 400
+Content-Type: application/json;
+{
+  "success": false,
+  "message": "새 비밀번호는 기존 비밀번호와 같을 수 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:44:58.147043Z"
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED)
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+{
+  "success": false,
+  "message": "비밀번호가 일치하지 않습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:47:05.996688Z"
+}
+```
 </details>
+
+<details>
+<summary><code>PATCH /api/admin/users/{userId}/userRole </code> - 유저 권한 수정</summary>
+<br>
+✅ 요청(Request)
+
+```json
+PATCH /api/admin/users/{userId}/userRole
+Authorization: Bearer jwt_token_string
+Content-Type: application/json
+
+{
+  "userRole" : "ROLE_ADMIN"
+}
+```
+
+✅ 성공 응답 (200 OK)
+
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "권한을 변경했습니다.",
+  "data": {
+    "name": "김철수",
+    "nickname": "닉네임1",
+    "userRole": "ROLE_ADMIN",
+    "email": "test2@email.com"
+  },
+  "timestamp": "2025-10-01T02:49:21.454674Z"
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED)
+
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+```
+
+❌ 오류 응답 (403 FORBIDDEN)
+
+```json
+HTTP/1.1 403
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "접근 권한이 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:48:25.369286Z"
+}
+```
+</details>
+
+
+<details>
+<summary><code>GET /api/users/me </code> - 내 정보 조회 </summary>
+<br>
+✅ 요청(Request)
+
+```json
+GET /api/users/me
+Authorization: Bearer jwt_token_string
+```
+
+✅ 성공 응답 (200 OK)
+
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+{
+  "success": true,
+  "message": "내 정보 조회에 성공했습니다",
+  "data": {
+    "name": "짱구2",
+    "nickname": "닉네임3",
+    "userRole": "ROLE_USER",
+    "email": "test4@email.com"
+  },
+  "timestamp": "2025-10-01T02:16:12.142998Z"
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED)
+
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+```
+
+❌ 오류 응답 (403 FORBIDDEN)
+
+```json
+HTTP/1.1 403
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "접근 권한이 없습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:48:25.369286Z"
+}
+```
+</details>
+
+
 
 ## 📚 Library API
 <details>
