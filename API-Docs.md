@@ -4,7 +4,7 @@
 
 <details>
 <summary><code>POST api/auth/signup</code> - 회원가입</summary>
-<details>
+
 
 ### ✅ 요청(Request)
 | 필드 | 타입 | 설명 |
@@ -17,28 +17,30 @@
   "email": "test@example.com",
   "password": "1234"
 }
+```
+</details>
 
 ## 📚 User API
 <details>
 <summary><code>POST api/users/</code> - 회원가입</summary>
-<details>
+</details>
 
 ## 📚 Library API
 <details>
 <summary><code>POST /auth/signup</code> - 회원가입</summary>
-<details>
+</details>
 
 ## 📚 Book API
 <details>
 <summary><code>POST /auth/signup</code> - 회원가입</summary>
-<details>
+</details>
 
 ## 📚 Review API
 <details>
 <summary><code>POST /auth/signup</code> - 회원가입</summary>
-<details>
+</details>
 
 ## 📚 SearchHistory API
 <details>
 <summary><code>POST /auth/signup</code> - 회원가입</summary>
-<details>
+</details>
