@@ -11,4 +11,8 @@ Welcome to the BookstoreApp wiki!
 [[API Docs]]
 
 ## 🛠 Troubleshooting
-[[Troubleshooting (Index)]]
+[[Troubleshooting (security / Auth User)]]
+[[Troubleshooting (review)]]
+[[Troubleshooting (library)]]
+[[Troubleshooting (book)]]
+[[Troubleshooting (searchHistory)]]
