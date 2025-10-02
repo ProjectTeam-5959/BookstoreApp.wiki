@@ -5,7 +5,7 @@
 <details>
 <summary><code>POST api/auth/signup</code> - 회원가입</summary>
 
-
+<br>
 ✅ 요청(Request)
 
 | 필드 | 타입 | 설명 |
@@ -27,7 +27,7 @@ Content-Type: application/json
 }
 ```
 
-### ✅ 성공 응답 (Response) 
+✅ 성공 응답 (201 CREATED) 
 ```json
 HTTP/1.1 201
 Content-Type: application/json;
@@ -39,7 +39,7 @@ Content-Type: application/json;
   "timestamp": "2025-10-01T01:36:00.589414Z"
 }
 ```
-### ❌ 오류 응답 (400 BAD_REQUEST)
+❌ 오류 응답 (400 BAD_REQUEST)
 ```json
 HTTP/1.1 400
 Content-Type: application/json;
@@ -51,7 +51,7 @@ Content-Type: application/json;
   "timestamp": "2025-10-01T01:34:31.726948Z"
 }
 ```
-### ❌ 오류 응답 (409 CONFLICT)
+❌ 오류 응답 (409 CONFLICT)
 ```json
 HTTP/1.1 409 
 Content-Type: application/json;
@@ -63,7 +63,7 @@ Content-Type: application/json;
 }
 ```
 
-### ❌ 오류 응답 (500 INTERNAL SERVER ERROR)
+❌ 오류 응답 (500 INTERNAL SERVER ERROR)
 
 ```json
 HTTP/1.1 500
@@ -80,17 +80,94 @@ Content-Type: application/json;
 
 <details>
 <summary><code>POST api/auth/login</code> - 로그인</summary>
-### ✅ 요청(Request)
+<br>
+✅ 요청(Request)
+
 | 필드 | 타입 | 설명 |
 |------|------|------|
 | email | String | 사용자 이메일 |
 | password | String | 비밀번호 |
 
-### ✅ 성공 응답 (Response) 
+```json
+POST /api/auth/login
+Content-Type: application/json
 
+{
+  "email": "test2@email.com",
+  "password": "11111111aA!"
+}
+```
 
+✅ 성공 응답 (200 OK) 
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "로그인이 완료되었습니다.",
+  "data": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIyIiwiZW1haWwiOiJ0ZXN0MkBlbWFpbC5jb20iLCJ1c2VyUm9sZSI6IlJPTEVfVVNFUiIsImV4cCI6MTc1OTI4Nzk2OCwiaWF0IjoxNzU5Mjg0MzY4fQ.lB17H3X8Y5IzxYnUiYCar6gC_hWiuZJS0lW6RMP8RkAfjv44T50CgPJlePMpoY0l",
+  "timestamp": "2025-10-01T02:06:08.035549Z"
+}
+```
+❌ 오류 응답 (401 UNAUTHORIZED)
+```
+HTTP/1.1 403
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "비밀번호가 일치하지 않습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:06:45.643300Z"
+}
+
+```
 </details>
 
+<details>
+<summary><code>DELETE api/withdraw/me</code> - 회원탈퇴</summary>
+
+<br>
+✅ 요청(Request)
+
+```
+DELETE /api/users/me
+Authorization: Bearer jwt_token_string
+```
+
+✅ 성공 응답 (200 OK) 
+```json
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "회원탈퇴가 완료되었습니다.",
+  "data": null,
+  "timestamp": "2025-10-01T02:11:52.538789Z"
+}
+```
+❌ 오류 응답 (401 UNAUTHORIZED)
+```json
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": "2025-10-01T05:22:17.207380Z"
+}
+```
+
+❌ 오류 응답 (403 FORBBIDEN)
+```json
+HTTP/1.1 403
+Content-Type: application/json;
+```
+
+</details>
 
 ## 📚 User API
 <details>
