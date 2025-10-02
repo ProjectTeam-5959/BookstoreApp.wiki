@@ -354,13 +354,226 @@ Content-Type: application/json;
 
 ## 📚 Library API
 <details>
-<summary><code>POST /auth/signup</code> - 회원가입</summary>
+<summary><code>GET /api/v1/libraries?page=0 </code> - 내 서재 조회 </summary>
+<br>
+✅ 요청(Request)
+
+```json
+GET /api/users/me
+Authorization: Bearer jwt_token_string
+```
+
+✅ 성공 응답 (200 OK)
+
+```json
+GET http://localhost:8080/api/v1/libraries
+GET http://localhost:8080/api/v1/libraries?page=0 (페이지 지정)
+HTTP/1.1 200
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "내 서재를 조회했습니다.",
+  "data": {
+    "content": [
+      {
+        "bookId": Long,
+        "title": String,
+        "authors": [
+          String
+        ],
+        "addedAt": LocalDateTime
+      }
+    ],
+    "pageable": {
+      "pageNumber": 0,
+      "pageSize": 8,
+      "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+      },
+      "offset": 0,
+      "paged": true,
+      "unpaged": false
+    },
+    "size": 8,
+    "number": 0,
+    "sort": {
+      "empty": false,
+      "sorted": true,
+      "unsorted": false
+    },
+    "first": true,
+    "last": true,
+    "numberOfElements": 1,
+    "empty": false
+  },
+  "timestamp": LocalDateTime
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED - UI상 발생할 일은 없음)
+
+```json
+GET http://localhost:8080/api/v1/libraries
+GET http://localhost:8080/api/v1/libraries?page=0 (페이지 지정)
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": LocalDateTime
+}
+
+```
 </details>
+
+<details>
+<summary><code>POST /api/v1/libraries </code> - 내 서재에 책 추가</summary>
+<br>
+✅ 요청(Request)
+
+```json
+POST /api/v1/libraries
+Authorization: Bearer jwt_token_string
+Content-Type: application/json
+
+{
+  "bookId": Long
+}
+```
+
+✅ 성공 응답 (201 OK)
+
+```json
+POST http://localhost:8080/api/v1/libraries
+HTTP/1.1 201
+Content-Type: application/json;
+
+{
+  "success": true,
+  "message": "내 서재에 책을 추가했습니다.",
+  "data": {
+    "bookId": Long,
+    "title": String,
+    "addedAt": LocalDateTime
+  },
+  "timestamp": LocalDateTime
+}
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED - UI상 발생할 일은 없음)
+
+```json
+POST http://localhost:8080/api/v1/libraries
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": LocalDateTime
+}
+```
+
+❌ 오류 응답 (404 NOT FOUND - UI상 발생할 일은 없음)
+
+```json
+POST http://localhost:8080/api/v1/libraries
+HTTP/1.1 404
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "존재하지 않는 책입니다.",
+  "data": null,
+  "timestamp": LocalDateTime
+}
+```
+
+❌ 오류 응답 (409 CONFLICT)
+
+```json
+POST http://localhost:8080/api/v1/libraries
+HTTP/1.1 409
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "이미 서재에 존재하는 책입니다.",
+  "data": null,
+  "timestamp": LocalDateTime
+}
+```
+</details>
+
+
+<details>
+<summary><code>POST /api/v1/libraries/books/{bookId} </code> - 내 서재에 책 삭제 </summary>
+<br>
+✅ 요청(Request)
+
+```json
+DELETE /api/v1/libraries/{bookId}
+Authorization: Bearer jwt_token_string
+```
+
+✅ 성공 응답 (200 OK)
+```json
+DELETE http://localhost:8080/api/v1/libraries/books/3
+HTTP/1.1 200
+Content-Type: application/json;
+{
+  "success": true,
+  "message": "내 서재에서 책을 삭제했습니다.",
+  "data": null,
+  "timestamp": LocalDateTime
+}
+
+```
+
+❌ 오류 응답 (401 UNAUTHORIZED - UI상 발생할 일은 없음)
+
+```json
+POST http://localhost:8080/api/v1/libraries
+HTTP/1.1 401
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "인증이 필요합니다.",
+  "data": null,
+  "timestamp": LocalDateTime
+}
+```
+
+❌ 오류 응답 (404 NOT FOUND - UI상 발생할 일은 없음)
+
+```json
+POST http://localhost:8080/api/v1/libraries
+HTTP/1.1 404
+Content-Type: application/json;
+
+{
+  "success": false,
+  "message": "존재하지 않는 책입니다.",
+  "data": null,
+  "timestamp": LocalDateTime
+}
+```
+</details>
+
 
 ## 📚 Book API
 <details>
-<summary><code>POST /auth/signup</code> - 회원가입</summary>
+<summary><code>POST /api/admin/books </code> - 책 등록 </summary>
 </details>
+
+
 
 ## 📚 Review API
 <details>
