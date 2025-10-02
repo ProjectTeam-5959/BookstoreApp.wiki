@@ -14,7 +14,7 @@
 | name     | String | 사용자 이름|
 | nickname | String | 사용자 별명|
 
-```
+```json
 POST /api/auth/signup
 Content-Type: application/json
 
@@ -78,7 +78,7 @@ Content-Type: application/json;
 </details>
 
 <details>
-<summary><code>POST api/auth/login</code> - 회원가입</summary>
+<summary><code>POST api/auth/login</code> - 로그인</summary>
 ### ✅ 요청(Request)
 | 필드 | 타입 | 설명 |
 |------|------|------|
